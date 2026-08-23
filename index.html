@@ -47,7 +47,7 @@
         #image_catupiry {
             margin-bottom: -40px;
             position: relative;
-            z-index: 1;
+
         }
 
         #grid_info {
@@ -100,7 +100,6 @@
             width: 95%;
             max-width: 600px;
             position: relative;
-            z-index: 2;
             background: #fff;
             border-radius: 20px;
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
@@ -689,7 +688,7 @@
 
     function exportPDF() {
 
-        const { jsPDF } = window.jspdf;
+        const {jsPDF} = window.jspdf;
 
         let pdf = new jsPDF();
 
