@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <title>KMs Catupiry</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        html,
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            background: #f4f6f8;
+        }
+
+        #div_principal {
+            width: 100%;
+            padding: 15px;
+        }
+
+        input {
+            font-size: 1.1rem;
+            padding: 12px 14px;
+            border: 1px solid #d0d5dc;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        input:focus {
+            border-color: #1976d2;
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+        }
+
+        #initialScreen {
+            display: grid;
+            align-content: space-evenly;
+            justify-content: space-around;
+            align-items: center;
+            justify-items: center;
+            gap: 6px;
+        }
+
+        #image_catupiry {
+            margin-bottom: -40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        #grid_info {
+            width: 90vw;
+            max-width: 900px;
+            max-height: 400px;
+            overflow-y: auto;
+
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+            background: #fff;
+            padding: 20px;
+
+            display: grid;
+            grid-template-columns:
+                1fr 1fr 1fr 1fr 2fr 1fr 1fr;
+            gap: 15px;
+            align-items: center;
+        }
+
+        #grid_info label {
+            overflow-wrap: break-word;
+            word-break: break-word;
+            white-space: normal;
+            min-width: 0;
+        }
+
+
+        button {
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .option_label {
+            position: relative;
+            left: 30%
+        }
+
+        #div_form {
+            width: 95%;
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .form_columns {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .form_left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form_right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        #notas_container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .add_nota_row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .add_nota_row input {
+            flex: 1;
+        }
+
+        .add_nota_row button {
+            background: #1976d2;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .nota_added_input {
+            background: #eef2f6;
+            color: #333;
+        }
+
+        .form_buttons_row {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        #submit_form_button {
+            cursor: pointer;
+            width: 60%;
+            padding: 12px 20px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #fff;
+            background: #1976d2;
+            border-radius: 12px;
+        }
+
+        .bottom_actions {
+            width: 90vw;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .export_buttons_row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .export_buttons_row button {
+            flex: 1;
+            background: #455a64;
+            color: #fff;
+        }
+
+        #clear_all_button {
+            background: #d32f2f;
+            color: #fff;
+            width: 100%;
+        }
+
+        #modal {
+
+            display: none;
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: rgba(0, 0, 0, .5);
+
+            align-items: center;
+            justify-content: center;
+
+        }
+
+
+
+        .modal_box {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            box-shadow: 0 10px 40px #0005;
+
+        }
+
+        .delete_button {
+            background: #d32f2f;
+            color: white;
+        }
+
+        .delete_button:hover {
+            background: #b71c1c;
+        }
+
+        .button_grid {
+            background: #1976d2;
+            color: white;
+        }
+
+        @media(max-width:768px) {
+
+            #grid_info {
+
+                display: flex;
+                flex-direction: column;
+
+                max-height: none;
+
+                width: 95%;
+            }
+
+            .form_columns {
+                flex-direction: column;
+            }
+
+            #submit_form_button {
+                width: 100%;
+            }
+
+            #image_catupiry {
+                width: 250px;
+                max-width: 90%;
+                margin-bottom: -20px;
+            }
+
+            .bottom_actions {
+                width: 95%;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <div id="initialScreen" class="">
+        <img id="image_catupiry" src="images/TRANSFELIX (2).png">
+
+        <div id="div_form">
+
+            <form id="form_info">
+                <div class="form_columns">
+                    <div class="form_left">
+                        <label>Data:</label>
+                        <input id="currentDate_input" type="date" />
+                        <label>Km Inicial:</label>
+                        <input id="initialKm_input" type="number" />
+                        <label>Km Final:</label>
+                        <input id="finalKm_input" type="number" />
+                    </div>
+                    <div class="form_right">
+                        <label>Nota número:</label>
+                        <div id="notas_container">
+                            <div class="add_nota_row">
+                                <input id="nota_input" placeholder="Ex: 12345">
+                                <button type="button" onclick="addNota()">Adicionar nota</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form_buttons_row">
+                    <button id="submit_form_button" type="button" onclick="save_info()">Salvar</button>
+                </div>
+            </form>
+
+        </div>
+
+
+        <div id="grid_info">
+            <label>Data</label>
+            <label>KM Inicial</label>
+            <label>KM Final</label>
+            <label>KM Rodado</label>
+            <label>Notas</label>
+            <label></label>
+            <label>Opções</label>
+        </div>
+
+        <div class="bottom_actions">
+            <div class="export_buttons_row">
+                <button type="button" onclick="exportExcel()">Exportar Excel</button>
+                <button type="button" onclick="exportPDF()">Exportar PDF</button>
+            </div>
+            <button id="clear_all_button" type="button" onclick="clear_all()">Limpar tudo</button>
+        </div>
+
+
+
+    </div>
+    <div id="modal">
+
+        <div class="modal_box">
+
+            <h2 id="modal_text">
+                Salvo com sucesso!
+            </h2>
+
+            <button onclick="closeModal()">
+                OK
+            </button>
+
+        </div>
+
+    </div>
+</body>
+
+<script>
+    //script de salvamento das informações.
+    console.log("↓---------------LOG----------------↓");
+    console.log('storage --->', localStorage);
+
+    var id_edit_iten = null;
+    let notas = [];
+
+
+    function addNota() {
+
+        let input_atual = document.getElementById("nota_input");
+        let valor = input_atual.value;
+
+        if (!valor) {
+            return;
+        }
+
+        notas.push(valor);
+
+        // trava o input atual e o transforma em um campo já "adicionado"
+        input_atual.id = "";
+        input_atual.disabled = true;
+        input_atual.classList.add("nota_added_input");
+
+        // remove o botão "Adicionar nota" da linha antiga
+        input_atual.parentElement.querySelector("button").remove();
+
+        // cria uma nova linha com input vazio para a próxima nota
+        criar_linha_nota();
+    }
+
+    function criar_linha_nota() {
+        let container = document.getElementById("notas_container");
+
+        let nova_linha = document.createElement("div");
+        nova_linha.classList.add("add_nota_row");
+
+        let novo_input = document.createElement("input");
+        novo_input.id = "nota_input";
+        novo_input.placeholder = "Ex: 12345";
+
+        let novo_botao = document.createElement("button");
+        novo_botao.type = "button";
+        novo_botao.innerText = "Adicionar nota";
+        novo_botao.addEventListener("click", addNota);
+
+        nova_linha.appendChild(novo_input);
+        nova_linha.appendChild(novo_botao);
+        container.appendChild(nova_linha);
+    }
+
+    function reset_notas_ui() {
+        document.getElementById("notas_container").innerHTML = "";
+        criar_linha_nota();
+        notas = [];
+    }
+
+    function preencher_notas_ui(lista_notas) {
+        document.getElementById("notas_container").innerHTML = "";
+        notas = [];
+
+        (lista_notas || []).forEach(valor => {
+            let nova_linha = document.createElement("div");
+            nova_linha.classList.add("add_nota_row");
+
+            let input_preenchido = document.createElement("input");
+            input_preenchido.value = valor;
+            input_preenchido.disabled = true;
+            input_preenchido.classList.add("nota_added_input");
+
+            nova_linha.appendChild(input_preenchido);
+            document.getElementById("notas_container").appendChild(nova_linha);
+
+            notas.push(valor);
+        });
+
+        criar_linha_nota();
+    }
+
+    fill_grid();
+
+    function save_info() {
+        if (!validate_form()) {
+            return;
+        }
+        var info_json = {
+            current_date: document.getElementById('currentDate_input').value,
+            initial_km: document.getElementById('initialKm_input').value,
+            final_km: document.getElementById('finalKm_input').value,
+            notas: [...notas]
+        };
+
+        if (id_edit_iten == null) {
+            const novoId =
+                Date.now().toString();
+
+            localStorage.setItem(
+                novoId,
+                JSON.stringify(info_json)
+            );
+        } else {
+            localStorage.setItem(id_edit_iten, JSON.stringify(info_json));
+            id_edit_iten = null;
+        }
+
+
+
+        clear_form();
+        clear_grid();
+        fill_grid();
+    }
+
+    function clear_form() {
+        document.getElementById('currentDate_input').value = "";
+        document.getElementById('initialKm_input').value = "";
+        document.getElementById('finalKm_input').value = "";
+        reset_notas_ui();
+    }
+
+    function clear_all() {
+        if (!confirm("Isso vai apagar TODOS os registros salvos. Deseja continuar?")) {
+            return;
+        }
+
+        localStorage.clear();
+        clear_form();
+        clear_grid();
+    }
+
+    function exportExcel() {
+
+        let dados = [];
+
+        Object.keys(localStorage).forEach(key => {
+
+            let item =
+                JSON.parse(
+                    localStorage.getItem(key)
+                );
+
+            dados.push({
+                "Data": remake_date(item.current_date),
+                "Km Inicial": item.initial_km,
+                "Km Final": item.final_km,
+                "Km Rodado": calculation_km(item.initial_km, item.final_km),
+                "Notas": item.notas ? item.notas.join(", ") : "-"
+            });
+
+        });
+
+        if (dados.length === 0) {
+            showModal("Nenhum registro para exportar!");
+            return;
+        }
+
+        let planilha = XLSX.utils.json_to_sheet(dados);
+
+        let arquivo = XLSX.utils.book_new();
+
+        XLSX.utils.book_append_sheet(
+            arquivo,
+            planilha,
+            "KM"
+        );
+
+        XLSX.writeFile(
+            arquivo,
+            "controle_km.xlsx"
+        );
+    }
+
+
+    //---------------------------------------------------------------------------------------------//
+
+    //script da grid
+    function fill_grid() {
+        var grid = document.getElementById('grid_info');
+
+        Object.keys(localStorage).forEach(key => {
+            let registro =
+                JSON.parse(
+                    localStorage.getItem(key)
+                );
+
+            let itens_info = [
+                remake_date(registro.current_date),
+                registro.initial_km,
+                registro.final_km,
+                calculation_km(
+                    registro.initial_km,
+                    registro.final_km
+                ),
+                registro.notas
+                    ? registro.notas.join(", ")
+                    : "-"
+            ]; //transforma o json em um array
+
+            var itens_fragment = document.createDocumentFragment();
+
+            itens_info.forEach(valor => {
+                const new_element = document.createElement('label');
+                new_element.innerText = valor;
+                itens_fragment.appendChild(new_element);
+            });
+
+            var button_grid = document.createElement('button');
+            button_grid.id = key;
+            button_grid.innerText = 'Editar';
+            button_grid.classList.add('button_grid');
+            button_grid.addEventListener('click', edit_button);
+            itens_fragment.appendChild(button_grid);
+
+            var delete_button = document.createElement('button');
+            delete_button.innerText = 'Excluir';
+            delete_button.id = key;
+            delete_button.classList.add('delete_button');
+            delete_button.addEventListener('click', delete_button_click);
+            itens_fragment.appendChild(delete_button);
+
+            grid.appendChild(itens_fragment);
+        });
+    }
+    function validate_form() {
+
+        let date = document.getElementById('currentDate_input').value;
+        let initial = document.getElementById('initialKm_input').value;
+        let final = document.getElementById('finalKm_input').value;
+
+
+        if (!date || !initial || !final) {
+            showModal("Preencha todos os campos!");
+            return false;
+        }
+
+
+        if (Number(final) < Number(initial)) {
+            showModal("Km final não pode ser menor que o inicial");
+            return false;
+        }
+
+        showModal("Dados salvos!");
+        return true;
+    }
+
+
+    function calculation_km(initial_km, final_km) {
+        if (final_km == 0) {
+            return '---';
+        } else {
+            var total_km = final_km - initial_km;
+            return total_km;
+        }
+    }
+
+    function remake_date(date) {
+        var date_array = date.split('-');
+        var new_date = date_array[2] + '-' + date_array[1] + '-' + date_array[0];
+        return (new_date);
+    }
+
+    function clear_grid() {
+        var grid_main = document.getElementById('grid_info');
+
+        while (grid_main.childElementCount > 7) {
+            grid_main.removeChild(grid_main.lastChild);
+        }
+
+    }
+
+    function edit_button() {
+        var edit_iten = JSON.parse(localStorage.getItem(this.id));
+        console.log('iten ---->>>', edit_iten);
+
+        document.getElementById('currentDate_input').value = edit_iten.current_date;
+        document.getElementById('initialKm_input').value = edit_iten.initial_km;
+        document.getElementById('finalKm_input').value = edit_iten.final_km;
+
+        preencher_notas_ui(edit_iten.notas);
+
+        id_edit_iten = this.id;
+    }
+
+    function delete_button_click() {
+
+        if (
+            !confirm(
+                "Deseja realmente excluir?"
+            )
+        ) {
+            return;
+        }
+
+        localStorage.removeItem(
+            this.id
+        );
+
+        clear_grid();
+        fill_grid();
+    }
+    function showModal(msg) {
+
+        document.getElementById("modal_text").innerHTML = msg;
+
+        document.getElementById("modal")
+            .style.display = "flex";
+
+    }
+
+
+    function closeModal() {
+
+        document.getElementById("modal")
+            .style.display = "none";
+
+    }
+
+    function exportPDF() {
+
+        const { jsPDF } = window.jspdf;
+
+        let pdf = new jsPDF();
+
+        pdf.text(
+            "Relatório de KM",
+            10,
+            20
+        );
+
+        let y = 30;
+
+        Object.keys(localStorage).forEach(key => {
+
+            let item =
+                JSON.parse(
+                    localStorage.getItem(key)
+                );
+
+            let linha =
+                remake_date(item.current_date) + " | " +
+                "KM Inicial: " + item.initial_km + " | " +
+                "KM Final: " + item.final_km + " | " +
+                "KM Rodado: " + calculation_km(item.initial_km, item.final_km) + " | " +
+                "Notas: " + (item.notas ? item.notas.join(", ") : "-");
+
+            pdf.text(linha, 10, y);
+            y += 10;
+
+        });
+
+        pdf.save("relatorio_km.pdf");
+    }
+
+
+    //script de validação dos inputs do form.
+
+</script>
+
+
+
+</html>
