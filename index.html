@@ -47,7 +47,7 @@
         #image_catupiry {
             margin-bottom: -40px;
             position: relative;
-
+            z-index: 1;
         }
 
         #grid_info {
@@ -55,6 +55,7 @@
             max-width: 900px;
             max-height: 400px;
             overflow-y: auto;
+            overflow-x: auto;
 
             border-radius: 15px;
             border: none;
@@ -65,16 +66,13 @@
 
             display: grid;
             grid-template-columns:
-                1fr 1fr 1fr 1fr 2fr 1fr 1fr;
+                repeat(4, minmax(90px, 1fr)) minmax(140px, 2fr) minmax(90px, 1fr) minmax(90px, 1fr);
             gap: 15px;
             align-items: center;
         }
 
         #grid_info label {
-            overflow-wrap: break-word;
-            word-break: break-word;
-            white-space: normal;
-            min-width: 0;
+            white-space: nowrap;
         }
 
 
@@ -100,6 +98,7 @@
             width: 95%;
             max-width: 600px;
             position: relative;
+            z-index: 2;
             background: #fff;
             border-radius: 20px;
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
@@ -225,6 +224,8 @@
             align-items: center;
             justify-content: center;
 
+            z-index: 10;
+
         }
 
 
@@ -258,16 +259,6 @@
         }
 
         @media(max-width:768px) {
-
-            #grid_info {
-
-                display: flex;
-                flex-direction: column;
-
-                max-height: none;
-
-                width: 95%;
-            }
 
             .form_columns {
                 flex-direction: column;
@@ -688,7 +679,7 @@
 
     function exportPDF() {
 
-        const {jsPDF} = window.jspdf;
+        const { jsPDF } = window.jspdf;
 
         let pdf = new jsPDF();
 
